@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendrier de l’avent 2026</title>
+<style>
+:root{--bg:#fdf1f4;--card:#fff;--ink:#3b2a30;--rose:#e8799a;--rose2:#f7c6d4;--green:#2f6b4f;--green2:#cfe6d8;--lock:#e9dfe2;--shadow:rgba(60,30,40,.15);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1519;--card:#2a1e24;--ink:#f6e8ec;--rose:#ee8fab;--rose2:#5a2d3d;--green:#7fc5a0;--green2:#23392e;--lock:#352a2f;--shadow:rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#1d1519;--card:#2a1e24;--ink:#f6e8ec;--rose:#ee8fab;--rose2:#5a2d3d;--green:#7fc5a0;--green2:#23392e;--lock:#352a2f;--shadow:rgba(0,0,0,.4)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+header{text-align:center;padding:24px 16px 8px}
+h1{margin:0;font-size:clamp(1.6rem,6vw,2.4rem);color:var(--green)}
+header p{margin:6px 0 0;opacity:.8}
+.bar{display:flex;justify-content:center;gap:8px;margin:12px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:9px 16px;background:var(--green);color:#fff}
+button.alt{background:var(--rose2);color:var(--ink)}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px;max-width:760px;margin:0 auto;padding:12px 16px 32px}
+.cell{aspect-ratio:1;border-radius:16px;border:2px solid transparent;font-size:1.7rem;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 3px 8px var(--shadow);background:var(--rose);color:#fff;padding:0}
+.cell:nth-child(even){background:var(--green)}
+.cell small{font-size:.65rem;font-weight:normal;margin-top:2px}
+.cell.locked{background:var(--lock)!important;color:var(--ink);opacity:.7}
+.cell.opened{background:var(--card)!important;color:var(--green);border-color:var(--rose)}
+.cell.draft::after{content:"✎";position:absolute;top:4px;right:8px;font-size:.9rem}
+.cell.filled::after{content:"♥";position:absolute;top:4px;right:8px;font-size:.8rem;color:#fff}
+.cell.opened.filled::after{color:var(--rose)}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+dialog{border:0;border-radius:20px;padding:20px;width:min(92vw,520px);max-height:88vh;overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 10px 40px var(--shadow)}
+dialog::backdrop{background:rgba(40,15,25,.55)}
+dialog h2{margin:0 0 4px;color:var(--rose)}
+.desc{opacity:.8;margin:0 0 12px;font-style:italic}
+.body{white-space:pre-wrap;line-height:1.55}
+.body img,.body video{max-width:100%;border-radius:12px}
+.body audio{width:100%}
+.gift{text-align:center;font-size:1.2rem;padding:20px;border:2px dashed var(--rose);border-radius:16px}
+label{display:block;margin:10px 0 4px;font-size:.85rem;color:var(--green)}
+input,select,textarea{width:100%;font:inherit;padding:9px;border-radius:10px;border:1px solid var(--rose2);background:var(--bg);color:var(--ink)}
+textarea{min-height:120px}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+a{text-decoration:none}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎄 Calendrier de l’avent</h1>
+  <p id="who">Pour Leeamm · Décembre 2026</p>
+  <div class="bar"><button class="alt" id="mode">Accès Ange</button><button id="export" hidden>Exporter le site</button></div>
+</header>
+<main class="grid" id="grid"></main>
+
+<dialog id="view"><div id="vc"></div><div class="row"><button id="vedit" class="alt" hidden>Modifier</button><button id="vclose">Fermer</button></div></dialog>
+
+<dialog id="edit">
+  <h2 id="et">Jour</h2>
+  <label>Type de contenu</label>
+  <select id="type">
+    <option value="text">Texte</option><option value="poem">Poème</option><option value="photo">Photo</option>
+    <option value="video">Vidéo</option><option value="audio">Audio (WAV)</option><option value="gift">Annonce d’un cadeau</option>
+  </select>
+  <label>Titre (optionnel)</label><input id="title" maxlength="120">
+  <label>Description (optionnelle)</label><input id="desc" maxlength="300">
+  <div id="f-text"><label id="lt">Contenu</label><textarea id="text"></textarea></div>
+  <div id="f-file" hidden><label>Fichier</label><input type="file" id="file"><div id="cur" class="desc"></div></div>
+  <div class="row"><button class="alt" id="ecancel">Annuler</button><button id="esave">Enregistrer</button></div>
+</dialog>
+<dialog id="login"><h2>Espace d’Ange</h2><label>Mot de passe</label><input type="password" id="pw" autocomplete="off"><div class="row"><button class="alt" id="lclose">Annuler</button><button id="lok">Entrer</button></div></dialog>
+<div id="toast"></div>
+
+<script type="application/json" id="data">{}</script>
+<script>
+const $=id=>document.getElementById(id);
+const YEAR=2026,HASH='7569091822e1372991a52dca5e50e041ca15c6734cebd00bc4ff54d502ddff9a';
+let pub={},draft={},ange=false,curDay=null;
+try{pub=JSON.parse($('data').textContent||'{}')}catch(e){}
+const cur=()=>ange?draft:pub;
+const store={get(){try{return JSON.parse(localStorage.getItem('opened26')||'{}')}catch(e){return {}}},set(o){try{localStorage.setItem('opened26',JSON.stringify(o))}catch(e){}}};
+let opened=store.get();
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('avent26',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function kv(op,v){const d=await idb();return new Promise((res,rej)=>{const s=d.transaction('kv',op==='get'?'readonly':'readwrite').objectStore('kv');const q=op==='get'?s.get('days'):s.put(v,'days');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3800)}
+function unlocked(d){return new Date()>=new Date(YEAR,11,d,0,0,0)}
+const icon={text:'✉️',poem:'🪶',photo:'📷',video:'🎬',audio:'🎧',gift:'🎁'};
+
+function render(){
+  const g=$('grid');g.innerHTML='';const D=cur();
+  for(let d=1;d<=25;d++){
+    const b=document.createElement('button');b.className='cell';
+    const f=!!D[d],o=!!opened[d],u=unlocked(d);
+    if(!u&&!ange)b.classList.add('locked');
+    if(o&&!ange)b.classList.add('opened');
+    if(f)b.classList.add('filled');
+    if(ange&&!f)b.classList.add('draft');
+    b.innerHTML='<span>'+d+'</span>'+(f&&(o||ange)?'<small>'+icon[D[d].type]+'</small>':(!u&&!ange?'<small>🔒</small>':''));
+    b.onclick=()=>ange?openEdit(d):openDay(d,b);
+    g.appendChild(b);
+  }
+}
+function openDay(d,btn){
+  if(!unlocked(d)){btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake');toast('Patience… cette case s’ouvrira le '+d+' décembre 🎄');return}
+  showDay(d);
+  if(!opened[d]){opened[d]={at:Date.now()};store.set(opened);render()}
+}
+function showDay(d){
+  const c=pub[d],box=$('vc');box.innerHTML='';
+  const h=document.createElement('h2');h.textContent=(c&&c.title)||('Jour '+d);box.appendChild(h);
+  if(c&&c.desc){const p=document.createElement('p');p.className='desc';p.textContent=c.desc;box.appendChild(p)}
+  const b=document.createElement('div');b.className='body';
+  if(!c){b.textContent='Ange prépare encore quelque chose pour toi… reviens un peu plus tard 💌'}
+  else if(c.type==='text'||c.type==='poem'){b.textContent=c.text||''}
+  else if(c.type==='gift'){b.className='gift';b.textContent='🎁 '+(c.text||'Un cadeau t’attend !')}
+  else{
+    const el=document.createElement(c.type==='photo'?'img':c.type);
+    if(c.type!=='photo')el.controls=true;
+    el.src=c.media||'';b.appendChild(el);
+    if(c.text){const p=document.createElement('p');p.textContent=c.text;b.appendChild(p)}
+  }
+  box.appendChild(b);$('vedit').hidden=true;$('view').showModal();
+}
+$('vclose').onclick=()=>$('view').close();
+$('view').addEventListener('close',()=>{$('view').querySelectorAll('audio,video').forEach(m=>m.pause())});
+
+function syncType(){
+  const t=$('type').value,file=['photo','video','audio'].includes(t);
+  $('f-file').hidden=!file;
+  $('file').accept=t==='photo'?'image/*':t==='video'?'video/*':t==='audio'?'audio/wav,audio/*':'';
+  $('lt').textContent=t==='gift'?'Annonce du cadeau':file?'Texte d’accompagnement (optionnel)':'Contenu';
+}
+$('type').onchange=syncType;
+function openEdit(d){
+  curDay=d;const c=draft[d]||{};
+  $('et').textContent='Jour '+d+' décembre';
+  $('type').value=c.type||'text';$('title').value=c.title||'';$('desc').value=c.desc||'';
+  $('text').value=c.text||'';$('file').value='';$('cur').textContent=c.media?'Un fichier est déjà enregistré (en choisir un autre le remplace).':'';
+  syncType();$('edit').showModal();
+}
+$('ecancel').onclick=()=>$('edit').close();
+const readURL=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(f)});
+$('esave').onclick=async()=>{
+  const d=curDay,type=$('type').value,old=draft[d]||{};
+  const data={type,title:$('title').value.trim(),desc:$('desc').value.trim(),text:$('text').value,media:old.media||''};
+  const file=$('file').files[0],needs=['photo','video','audio'].includes(type);
+  $('esave').disabled=true;
+  try{
+    if(needs&&file){
+      if(file.size>12*1024*1024&&!confirm('Ce fichier est lourd ('+Math.round(file.size/1048576)+' Mo) et alourdira beaucoup le site. Continuer ?'))return;
+      data.media=await readURL(file);
+    }else if(!needs){data.media=''}
+    if(needs&&!data.media){toast('Choisis un fichier.');return}
+    draft[d]=data;await kv('put',draft);
+    $('edit').close();toast('Case '+d+' enregistrée. Pense à exporter le site 💚');render();
+  }catch(e){delete draft[d];toast('Échec de l’enregistrement (fichier trop lourd ?)')}
+  finally{$('esave').disabled=false}
+};
+
+$('export').onclick=()=>{
+  const c=document.documentElement.cloneNode(true);
+  c.querySelector('#grid').innerHTML='';c.querySelector('#vc').innerHTML='';
+  const t=c.querySelector('#toast');t.className='';t.textContent='';
+  c.querySelectorAll('dialog').forEach(x=>x.removeAttribute('open'));
+  c.querySelector('#mode').textContent='Accès Ange';
+  c.querySelector('#who').textContent='Pour Leeamm · Décembre 2026';
+  c.querySelector('#export').hidden=true;
+  c.querySelector('#data').textContent=JSON.stringify(draft).replace(/</g,'\\u003c');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+c.outerHTML],{type:'text/html'}));
+  a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  toast('index.html téléchargé : remplace-le sur GitHub.');
+};
+
+async function setMode(){
+  if(ange){try{const dr=await kv('get');draft=dr||JSON.parse(JSON.stringify(pub))}catch(e){draft=JSON.parse(JSON.stringify(pub))}}
+  $('mode').textContent=ange?'Revenir à Leeamm':'Accès Ange';
+  $('export').hidden=!ange;
+  $('who').textContent=ange?'Espace d’Ange · remplis les cases':'Pour Leeamm · Décembre 2026';
+  render();
+}
+$('mode').onclick=()=>{
+  if(ange){ange=false;sessionStorage.removeItem('ange');return setMode()}
+  $('pw').value='';$('login').showModal();
+};
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function tryPw(){
+  let h='';try{h=await sha($('pw').value)}catch(e){}
+  if(h===HASH){$('login').close();ange=true;sessionStorage.setItem('ange','1');setMode()}
+  else{toast('Mot de passe incorrect.');$('pw').value=''}
+}
+$('lok').onclick=tryPw;
+$('pw').onkeydown=e=>{if(e.key==='Enter')tryPw()};
+$('lclose').onclick=()=>$('login').close();
+
+render();
+if(sessionStorage.getItem('ange')==='1'){ange=true;setMode()}
+</script>
+</body>
+</html>

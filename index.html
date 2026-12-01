@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendrier de l’avent 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
+<style>
+:root{--wine:#702F3B;--cream:#E4DDD3;--green:#8DB051;--pink:#FCCCDC;--mono:'Space Mono','Courier New',monospace;--script:'Pinyon Script','Snell Roundhand',cursive;
+--dots:radial-gradient(rgba(112,47,59,.13) 1px,transparent 1.3px);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--wine) radial-gradient(rgba(252,204,220,.12) 1px,transparent 1.3px) 0 0/6px 6px;color:var(--cream);font-family:var(--mono);min-height:100vh}
+.mq{background:var(--pink) radial-gradient(rgba(112,47,59,.12) 1px,transparent 1.3px) 0 0/5px 5px;color:var(--wine);overflow:hidden;white-space:nowrap;border-bottom:2px solid var(--cream);padding:10px 0;font-weight:700;letter-spacing:.3em;font-size:.8rem}
+.mq div{display:inline-block;animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq div{animation:none}}
+header{padding:26px 20px 0;max-width:760px;margin:0 auto}
+h1{margin:0;font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,12vw,4rem);line-height:1.1}
+h1 .g{color:var(--green)}h1 .p{color:var(--pink)}h1 small{font-family:var(--mono);font-size:1.1rem;color:var(--cream);margin:0 6px}
+.sub{margin:6px 0 0;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;opacity:.8}
+#who{margin:14px 0 0;font-size:.9rem}
+#who::before{content:"";display:inline-block;width:12px;height:12px;border:3px solid var(--green);border-radius:50%;margin-right:10px;vertical-align:-1px}
+.bar{display:flex;gap:10px;margin:16px 0 18px;flex-wrap:wrap}
+.bar+hr{border:0;border-top:3px dashed var(--cream);margin:0 -20px}
+button{font:inherit;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;cursor:pointer;border:3px solid var(--wine);border-radius:0;padding:10px 16px;background:var(--wine);color:var(--cream)}
+button.alt{background:transparent;color:var(--wine)}
+button:disabled{opacity:.5}
+.bar button{background:transparent;border-color:var(--cream);color:var(--cream)}
+#mode::before{content:"●";color:var(--pink);margin-right:8px}
+.bar #export{background:var(--green);border-color:var(--green);color:var(--wine)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:16px;max-width:760px;margin:0 auto;padding:26px 20px 40px}
+.cell{aspect-ratio:1;border:3px solid var(--cream);background:var(--cream) var(--dots) 0 0/5px 5px;color:var(--wine);font-family:var(--mono);font-weight:700;font-size:1.8rem;letter-spacing:0;box-shadow:4px 4px 0 var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:0}
+.cell small{font-size:.62rem;font-weight:400;letter-spacing:.1em;margin-top:2px}
+.cell.locked{background:transparent;color:var(--cream);border:2px dashed rgba(228,221,211,.55);box-shadow:none}
+.cell.opened{background:var(--green);border-color:var(--green)}
+.cell.filled::after,.cell.draft::after{position:absolute;top:3px;right:6px;font-size:.8rem;font-weight:400}
+.cell.filled::after{content:"♥"}.cell.draft::after{content:"✎"}
+.cell.today::before{content:"";position:absolute;top:-16px;right:-16px;width:38px;height:38px;background:var(--green);clip-path:polygon(50.0% 0.0%,61.1% 15.8%,79.4% 9.5%,79.1% 28.8%,97.6% 34.5%,86.0% 50.0%,97.6% 65.5%,79.1% 71.2%,79.4% 90.5%,61.1% 84.2%,50.0% 100.0%,38.9% 84.2%,20.6% 90.5%,20.9% 71.2%,2.4% 65.5%,14.0% 50.0%,2.4% 34.5%,20.9% 28.8%,20.6% 9.5%,38.9% 15.8%);z-index:1}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+dialog{border:3px solid var(--wine);border-radius:0;padding:22px;width:min(92vw,520px);max-height:88vh;overflow:auto;background:var(--cream) var(--dots) 0 0/5px 5px;color:var(--wine);font-family:var(--mono);box-shadow:7px 7px 0 var(--pink)}
+dialog::backdrop{background:rgba(60,20,30,.75)}
+dialog h2{margin:0 0 6px;font-family:var(--script);font-weight:400;font-size:2.3rem;line-height:1.1}
+.desc{margin:0 0 14px;font-size:.85rem;border-bottom:2px solid var(--wine);padding-bottom:10px}
+.body{white-space:pre-wrap;line-height:1.6;font-size:.92rem}
+.body img,.body video{max-width:100%;border:3px solid var(--wine)}
+.body audio{width:100%}
+.gift{text-align:center;font-size:1.05rem;font-weight:700;padding:22px;border:3px dashed var(--wine);background:var(--pink)}
+label{display:block;margin:12px 0 5px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+input,select,textarea{width:100%;font:inherit;font-size:.9rem;padding:10px;border-radius:0;border:2px solid var(--wine);background:rgba(255,255,255,.55);color:var(--wine)}
+textarea{min-height:120px}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+a{text-decoration:none}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--green);color:var(--wine);border:3px solid var(--wine);font-weight:700;font-size:.8rem;padding:10px 18px;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center;box-shadow:4px 4px 0 var(--pink);z-index:99}
+#toast.on{opacity:1}
+#import{background:var(--pink)!important;border-color:var(--pink)!important;color:var(--wine)!important}
+button.danger{background:transparent;color:#a3243b;border-color:#a3243b;margin-right:auto}
+.cur{font-size:.75rem;margin-top:6px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="mq"><div>LEEAMM ✦ ANGE ✦ CALENDRIER DE L’AVENT ✦ DÉCEMBRE 2026 ✦ LEEAMM ✦ ANGE ✦ CALENDRIER DE L’AVENT ✦ DÉCEMBRE 2026 ✦ LEEAMM ✦ ANGE ✦ CALENDRIER DE L’AVENT ✦ DÉCEMBRE 2026 ✦ LEEAMM ✦ ANGE ✦ CALENDRIER DE L’AVENT ✦ DÉCEMBRE 2026 ✦ LEEAMM ✦ ANGE ✦ CALENDRIER DE L’AVENT ✦ DÉCEMBRE 2026 ✦ LEEAMM ✦ ANGE ✦ CALENDRIER DE L’AVENT ✦ DÉCEMBRE 2026 ✦ </div></div>
+<header>
+  <h1><span class="g">Leeamm</span><small>x</small><span class="p">Ange</span></h1>
+  <p class="sub">Calendrier de l’avent · 1–25 décembre 2026</p>
+  <p id="who">Pour Leeamm · Décembre 2026</p>
+  <div class="bar"><button class="alt" id="mode">Accès Ange</button><button id="import" hidden>Importer l’ancien site</button><input type="file" id="oldfile" accept=".html,text/html" hidden></div>
+</header>
+<hr style="border:0;border-top:3px dashed var(--cream);margin:0;max-width:none">
+<main class="grid" id="grid"></main>
+
+<dialog id="view"><div id="vc"></div><div class="row"><button id="vclose">Fermer</button></div></dialog>
+
+<dialog id="edit">
+  <h2 id="et">Jour</h2>
+  <label>Type de contenu</label>
+  <select id="type">
+    <option value="text">Texte</option><option value="poem">Poème</option><option value="photo">Photo</option>
+    <option value="video">Vidéo</option><option value="audio">Audio</option><option value="gift">Annonce d’un cadeau</option>
+  </select>
+  <label>Titre (optionnel)</label><input id="title" maxlength="120">
+  <label>Description (optionnelle)</label><input id="desc" maxlength="300">
+  <div id="f-text"><label id="lt">Texte d’accompagnement (optionnel)</label><textarea id="text"></textarea></div>
+  <div id="f-file"><label>Fichier</label><input type="file" id="file"><div id="cur" class="cur"></div></div>
+  <div class="row"><button class="danger" id="edel">Vider la case</button><button class="alt" id="ecancel">Annuler</button><button id="esave">Enregistrer</button></div>
+</dialog>
+<dialog id="login"><h2>Espace d’Ange</h2><label>Mot de passe</label><input type="password" id="pw" autocomplete="current-password"><div class="row"><button class="alt" id="lclose">Annuler</button><button id="lok">Entrer</button></div></dialog>
+<div id="toast"></div>
+
+<script>
+/* ====== À REMPLIR (Supabase > Project Settings > API) ====== */
+const CONFIG={
+  SUPABASE_URL:'https://TON-PROJET.supabase.co',
+  SUPABASE_KEY:'COLLE_ICI_TA_CLE_PUBLISHABLE_OU_ANON',
+  ANGE_EMAIL:'ange@exemple.com'   // le même email que dans le SQL
+};
+/* ========================================================== */
+
+const $=id=>document.getElementById(id);
+const YEAR=2026,BUCKET='media',MEDIA=['photo','video','audio'];
+const sb=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_KEY);
+let days={},ange=false,curDay=null;
+
+const store={get(){try{return JSON.parse(localStorage.getItem('opened26')||'{}')}catch(e){return {}}},set(o){try{localStorage.setItem('opened26',JSON.stringify(o))}catch(e){}}};
+let opened=store.get();
+function toast(m,ms=3800){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),ms)}
+
+/* Dates à l'heure de Paris, comme côté serveur */
+const parisToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const iso=d=>YEAR+'-12-'+String(d).padStart(2,'0');
+const unlocked=d=>parisToday()>=iso(d);
+const daysLeft=d=>Math.round((Date.parse(iso(d))-Date.parse(parisToday()))/864e5);
+const icon={text:'✉️',poem:'🪶',photo:'📷',video:'🎬',audio:'🎧',gift:'🎁'};
+
+const fromRow=r=>({type:r.type,title:r.title||'',desc:r.description||'',text:r.body||'',media:r.media_path||''});
+async function load(){
+  const {data,error}=await sb.from('days').select('*');
+  if(error){console.error(error);toast('Impossible de charger le calendrier 😢');return}
+  days={};data.forEach(r=>days[r.day]=fromRow(r));render();
+}
+async function mediaURL(path){
+  const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(path,3600);
+  if(error)throw error;return data.signedUrl;
+}
+
+function render(){
+  const g=$('grid');g.innerHTML='';const today=parisToday();
+  for(let d=1;d<=25;d++){
+    const b=document.createElement('button');b.className='cell';
+    const f=!!days[d],o=!!opened[d],u=unlocked(d);
+    if(!u&&!ange)b.classList.add('locked');
+    if(o&&!ange)b.classList.add('opened');
+    if(f)b.classList.add('filled');
+    if(ange&&!f)b.classList.add('draft');
+    if(!ange&&today===iso(d))b.classList.add('today');
+    b.innerHTML='<span>'+d+'</span>'+(f&&(o||ange)?'<small>'+icon[days[d].type]+'</small>':(!u&&!ange?'<small>J−'+daysLeft(d)+'</small>':''));
+    b.onclick=()=>ange?openEdit(d):openDay(d,b);
+    g.appendChild(b);
+  }
+}
+
+function openDay(d,btn){
+  if(!unlocked(d)){btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake');toast('Patience… cette case s’ouvrira le '+d+' décembre 🎄');return}
+  showDay(d);
+  if(!opened[d]){opened[d]={at:Date.now()};store.set(opened);render()}
+}
+function showDay(d){
+  const c=days[d],box=$('vc');box.innerHTML='';
+  const h=document.createElement('h2');h.textContent=(c&&c.title)||('Jour '+d);box.appendChild(h);
+  if(c&&c.desc){const p=document.createElement('p');p.className='desc';p.textContent=c.desc;box.appendChild(p)}
+  const b=document.createElement('div');b.className='body';
+  if(!c){b.textContent='Ange prépare encore quelque chose pour toi… reviens un peu plus tard 💌'}
+  else if(c.type==='text'||c.type==='poem'){b.textContent=c.text||''}
+  else if(c.type==='gift'){b.className='gift';b.textContent='🎁 '+(c.text||'Un cadeau t’attend !')}
+  else{
+    const el=document.createElement(c.type==='photo'?'img':c.type);
+    if(c.type!=='photo')el.controls=true;
+    b.appendChild(el);
+    if(c.media)mediaURL(c.media).then(u=>el.src=u).catch(e=>{console.error(e);toast('Le fichier n’a pas pu être chargé.')});
+    if(c.text){const p=document.createElement('p');p.textContent=c.text;b.appendChild(p)}
+  }
+  box.appendChild(b);$('view').showModal();
+}
+$('vclose').onclick=()=>$('view').close();
+$('view').addEventListener('close',()=>{$('view').querySelectorAll('audio,video').forEach(m=>m.pause())});
+
+/* ---------- Édition (Ange) ---------- */
+function syncType(){
+  const t=$('type').value,file=MEDIA.includes(t);
+  $('f-file').hidden=!file;
+  $('file').accept=t==='photo'?'image/*':t==='video'?'video/*':t==='audio'?'audio/*':'';
+  $('lt').textContent=t==='gift'?'Annonce du cadeau':file?'Texte d’accompagnement (optionnel)':'Contenu';
+}
+$('type').onchange=syncType;
+function openEdit(d){
+  curDay=d;const c=days[d]||{};
+  $('et').textContent='Jour '+d+' décembre';
+  $('type').value=c.type||'text';$('title').value=c.title||'';$('desc').value=c.desc||'';
+  $('text').value=c.text||'';$('file').value='';
+  $('cur').textContent=c.media?'Un fichier est déjà enregistré (en choisir un autre le remplace).':'';
+  $('edel').hidden=!days[d];
+  syncType();$('edit').showModal();
+}
+$('ecancel').onclick=()=>$('edit').close();
+const removeMedia=p=>p?sb.storage.from(BUCKET).remove([p]).catch(()=>{}):null;
+const extOf=(name,mime)=>{const m={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','audio/mpeg':'mp3','audio/wav':'wav','audio/x-wav':'wav','audio/mp4':'m4a','video/mp4':'mp4','video/quicktime':'mov'}[mime];
+  return m||((name||'').split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'')||'bin'};
+async function uploadMedia(d,blob,name){
+  const path=d+'/'+Date.now()+'.'+extOf(name,blob.type);
+  const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:blob.type||'application/octet-stream'});
+  if(error)throw error;return path;
+}
+async function saveRow(d,c){
+  const row={day:d,type:c.type,title:c.title||'',description:c.desc||'',body:c.text||'',media_path:c.media||null,updated_at:new Date().toISOString()};
+  const {error}=await sb.from('days').upsert(row);if(error)throw error;
+  days[d]=fromRow(row);
+}
+
+$('esave').onclick=async()=>{
+  const d=curDay,type=$('type').value,old=days[d]||{},needs=MEDIA.includes(type),file=$('file').files[0];
+  let media=needs?(old.media||''):'';
+  if(needs&&!file&&!media){toast('Choisis un fichier.');return}
+  if(file&&file.size>50*1024*1024){toast('Fichier trop lourd (50 Mo max).');return}
+  $('esave').disabled=true;
+  try{
+    if(needs&&file)media=await uploadMedia(d,file,file.name);
+    await saveRow(d,{type,title:$('title').value.trim(),desc:$('desc').value.trim(),text:$('text').value,media});
+    if(old.media&&old.media!==media)removeMedia(old.media);
+    $('edit').close();toast('Case '+d+' enregistrée 💚');render();
+  }catch(e){console.error(e);toast('Échec de l’enregistrement : '+(e.message||e))}
+  finally{$('esave').disabled=false}
+};
+$('edel').onclick=async()=>{
+  const d=curDay,old=days[d];if(!old)return;
+  if(!confirm('Vider la case '+d+' ?'))return;
+  const {error}=await sb.from('days').delete().eq('day',d);
+  if(error){toast('Échec : '+error.message);return}
+  removeMedia(old.media);delete days[d];$('edit').close();toast('Case '+d+' vidée.');render();
+};
+
+/* ---------- Import de l'ancien index.html ---------- */
+$('import').onclick=()=>$('oldfile').click();
+$('oldfile').onchange=async()=>{
+  const f=$('oldfile').files[0];$('oldfile').value='';if(!f)return;
+  let old;
+  try{const doc=new DOMParser().parseFromString(await f.text(),'text/html');old=JSON.parse(doc.getElementById('data').textContent)}
+  catch(e){toast('Fichier non reconnu : choisis ton ancien index.html.');return}
+  const keys=Object.keys(old).map(Number).filter(d=>d>=1&&d<=25).sort((a,b)=>a-b);
+  if(!keys.length){toast('Aucune case trouvée dans ce fichier.');return}
+  if(!confirm(keys.length+' cases trouvées ('+keys.join(', ')+').\nLes importer ? Les cases avec le même numéro seront remplacées.'))return;
+  $('import').disabled=true;let ok=0;const ko=[];
+  for(const d of keys){
+    const c=old[d];toast('Import… case '+d+' ('+(ok+ko.length+1)+'/'+keys.length+')',60000);
+    try{
+      let media='';
+      if(c.media&&c.media.startsWith('data:')){const blob=await (await fetch(c.media)).blob();media=await uploadMedia(d,blob,'')}
+      const prev=days[d];
+      await saveRow(d,{type:c.type,title:c.title,desc:c.desc,text:c.text,media});
+      if(prev&&prev.media&&prev.media!==media)removeMedia(prev.media);
+      ok++;
+    }catch(e){console.error(d,e);ko.push(d)}
+  }
+  $('import').disabled=false;await load();
+  toast(ok+' case(s) importée(s)'+(ko.length?' · échec pour : '+ko.join(', '):' 💚'),8000);
+};
+
+/* ---------- Connexion ---------- */
+async function setMode(on){
+  ange=on;
+  $('mode').textContent=ange?'Revenir à Leeamm':'Accès Ange';
+  $('import').hidden=!ange;
+  $('who').textContent=ange?'Espace d’Ange · remplis les cases':'Pour Leeamm · Décembre 2026';
+  await load();
+}
+$('mode').onclick=async()=>{
+  if(ange){await sb.auth.signOut();return setMode(false)}
+  $('pw').value='';$('login').showModal();
+};
+async function tryPw(){
+  $('lok').disabled=true;
+  const {error}=await sb.auth.signInWithPassword({email:CONFIG.ANGE_EMAIL,password:$('pw').value});
+  $('lok').disabled=false;
+  if(error){toast('Mot de passe incorrect.');$('pw').value='';return}
+  $('login').close();setMode(true);
+}
+$('lok').onclick=tryPw;
+$('pw').onkeydown=e=>{if(e.key==='Enter')tryPw()};
+$('lclose').onclick=()=>$('login').close();
+
+render();
+sb.auth.getSession().then(({data})=>{
+  const s=data&&data.session;
+  setMode(!!s&&(s.user.email||'').toLowerCase()===CONFIG.ANGE_EMAIL.toLowerCase());
+});
+</script>
+</body></html>
